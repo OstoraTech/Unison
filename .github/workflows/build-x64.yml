@@ -31,18 +31,18 @@ jobs:
             /t:Restore,Build `
             /p:Configuration=Release `
             /p:Platform=x64 `
+            /p:UseDotNetNativeToolchain=false `
             /p:AppxBundle=Always `
             /p:AppxBundlePlatforms="x64" `
             /p:UapAppxPackageBuildMode=SideloadOnly `
             /p:AppxPackageSigningEnabled=true `
             /p:PackageCertificateKeyFile="..\..\UnisonCert.pfx" `
-            /p:PackageCertificatePassword="1234" `
-            /p:OutputPath="..\..\output\"
+            /p:PackageCertificatePassword="1234"
 
       - name: Upload App Package
         uses: actions/upload-artifact@v4
         with:
           name: Unison-x64-Windows10
           path: |
-            output\AppPackages\**\*
+            **/AppPackages/**/*
             UnisonCert.cer
