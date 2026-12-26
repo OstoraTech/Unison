@@ -5,7 +5,7 @@ on:
 
 jobs:
   build:
-    runs-on: windows-latest
+    runs-on: windows-2022
 
     steps:
       - name: Checkout code
@@ -15,7 +15,7 @@ jobs:
         uses: microsoft/setup-msbuild@v2
 
       - name: Restore NuGet packages
-        run: nuget restore
+        run: nuget restore Unison.slnx
 
       - name: Create self-signing certificate
         shell: pwsh
@@ -28,6 +28,7 @@ jobs:
       - name: Build UWP x64 Package
         run: |
           msbuild src\Unison.Uwp\Unison.Uwp.csproj `
+            /t:Restore,Build `
             /p:Configuration=Release `
             /p:Platform=x64 `
             /p:AppxBundle=Always `
